@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>St. Joseph Regional Academy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--primary:#0f172a;
+--secondary:#1e40af;
+--accent:#fbbf24;
+--bg:#0f172a;
+--card:rgba(255,255,255,.08);
+--text:#ffffff;
+}
+
+.light{
+--bg:#f5f7fb;
+--card:#ffffff;
+--text:#111827;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+transition:.4s;
+}
+
+/* Loading Screen */
+
+#loader{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#0f172a;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:99999;
+}
+
+.spinner{
+width:80px;
+height:80px;
+border:6px solid rgba(255,255,255,.2);
+border-top:6px solid #fbbf24;
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+100%{
+transform:rotate(360deg);
+}
+}
+
+#loader h2{
+margin-top:20px;
+color:white;
+}
+
+/* Particles */
+
+#particles-js{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+/* Navbar */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(15,23,42,.85);
+backdrop-filter:blur(20px);
+z-index:1000;
+}
+
+.logo{
+font-size:1.7rem;
+font-weight:800;
+color:#fbbf24;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:500;
+transition:.3s;
+}
+
+nav a:hover{
+color:#fbbf24;
+}
+
+.theme-btn{
+background:#fbbf24;
+border:none;
+padding:10px 15px;
+border-radius:10px;
+cursor:pointer;
+font-weight:700;
+}
+
+/* Hero */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+
+background:
+linear-gradient(rgba(15,23,42,.65),rgba(15,23,42,.65)),
+url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1');
+
+background-size:cover;
+background-position:center;
+}
+
+.hero h1{
+font-size:5rem;
+font-weight:800;
+}
+
+.hero p{
+font-size:1.3rem;
+margin-top:20px;
+max-width:800px;
+}
+
+.hero-buttons{
+margin-top:40px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 35px;
+margin:10px;
+text-decoration:none;
+border-radius:10px;
+font-weight:700;
+transition:.3s;
+}
+
+.primary{
+background:#fbbf24;
+color:black;
+}
+
+.secondary{
+border:2px solid white;
+color:white;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+}
+
+/* Sections */
+
+section{
+padding:100px 10%;
+}
+
+.section-title{
+text-align:center;
+font-size:3rem;
+margin-bottom:60px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.card{
+background:var(--card);
+padding:30px;
+border-radius:20px;
+backdrop-filter:blur(20px);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h3{
+color:#fbbf24;
+margin-bottom:15px;
+}
+
+/* Stats */
+
+.stats{
+background:#111827;
+}
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+text-align:center;
+}
+
+.stat h1{
+font-size:4rem;
+color:#fbbf24;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.hero h1{
+font-size:3rem;
+}
+
+nav ul{
+display:none;
+}
+
+.stats-grid{
+grid-template-columns:1fr 1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+<div class="spinner"></div>
+<h2>Loading SJRA...</h2>
+</div>
+
+<div id="particles-js"></div>
+
+<nav>
+
+<div class="logo">
+SJRA
+</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Academics</a></li>
+<li><a href="#">Leadership</a></li>
+<li><a href="#">Faculty</a></li>
+<li><a href="#">Students</a></li>
+<li><a href="#">Admissions</a></li>
+<li><a href="#">Careers</a></li>
+<li><a href="#">News</a></li>
+<li><a href="#">Events</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+
+<button class="theme-btn" onclick="toggleTheme()">
+🌙
+</button>
+
+</nav>
+
+<section class="hero">
+
+<div>
+
+<h1>
+ST. JOSEPH REGIONAL ACADEMY
+</h1>
+
+<p>
+Excellence in Education. Leadership in Action.
+Preparing Tomorrow's Leaders Today.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#" class="btn primary">
+Apply Now
+</a>
+
+<a href="#" class="btn secondary">
+Join Discord
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2 class="section-title">
+About SJRA
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>🎓 Academic Excellence</h3>
+<p>
+Providing students with a realistic and immersive educational experience.
+</p>
+</div>
+
+<div class="card">
+<h3>🏫 Professional Environment</h3>
+<p>
+Maintaining high standards for students, staff, and leadership.
+</p>
+</div>
+
+<div class="card">
+<h3>🌎 Growing Community</h3>
+<p>
+Building one of Roblox's most professional academy experiences.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="academics">
+
+<h2 class="section-title">
+Academics
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Elementary School</h3>
+<p>
+Building strong foundations for future success.
+</p>
+</div>
+
+<div class="card">
+<h3>Middle School</h3>
+<p>
+Encouraging growth, responsibility, and leadership.
+</p>
+</div>
+
+<div class="card">
+<h3>High School</h3>
+<p>
+Preparing students for future opportunities.
+</p>
+</div>
+
+<div class="card">
+<h3>Athletics</h3>
+<p>
+Sports programs that promote teamwork and discipline.
+</p>
+</div>
+
+<div class="card">
+<h3>Student Life</h3>
+<p>
+Clubs, activities, and events that enrich the student experience.
+</p>
+</div>
+
+<div class="card">
+<h3>Honors Program</h3>
+<p>
+Recognizing excellence and academic achievement.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="stats">
+
+<h2 class="section-title">
+Academy Statistics
+</h2>
+
+<div class="stats-grid">
+
+<div class="stat">
+<h1>250+</h1>
+<p>Students</p>
+</div>
+
+<div class="stat">
+<h1>30+</h1>
+<p>Staff</p>
+</div>
+
+<div class="stat">
+<h1>24/7</h1>
+<p>Support</p>
+</div>
+
+<div class="stat">
+<h1>2026</h1>
+<p>Founded</p>
+</div>
+
+</div>
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+<script>
+
+window.onload = function(){
+setTimeout(()=>{
+document.getElementById("loader").style.display="none";
+},1500);
+};
+
+function toggleTheme(){
+document.body.classList.toggle("light");
+}
+
+particlesJS("particles-js",{
+particles:{
+number:{value:80},
+size:{value:3},
+move:{speed:2},
+color:{value:"#fbbf24"},
+line_linked:{
+enable:true,
+color:"#fbbf24"
+}
+}
+});
+
+</script>
+
+</body>
+</html>
+<!-- LEADERSHIP -->
+
+<section id="leadership">
+
+<h2 class="section-title">
+Leadership Team
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Jordan Daniels</h3>
+<p>Superintendent</p>
+<p>Leading the vision and future of St. Joseph Regional Academy.</p>
+</div>
+
+<div class="card">
+<h3>Esme</h3>
+<p>Principal</p>
+<p>Overseeing academic operations and student success.</p>
+</div>
+
+<div class="card">
+<h3>Elaine</h3>
+<p>Vice Principal</p>
+<p>Supporting leadership and daily academy management.</p>
+</div>
+
+<div class="card">
+<h3>Ava</h3>
+<p>School Administrator</p>
+<p>Managing academy systems and staff operations.</p>
+</div>
+
+<div class="card">
+<h3>Alex</h3>
+<p>Community Manager</p>
+<p>Leading community engagement and moderation.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FACULTY -->
+
+<section id="faculty">
+
+<h2 class="section-title">
+Faculty & Staff
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>👨‍🏫 Teachers</h3>
+<p>Deliver engaging educational experiences.</p>
+</div>
+
+<div class="card">
+<h3>📚 Librarians</h3>
+<p>Support student learning and research.</p>
+</div>
+
+<div class="card">
+<h3>🩺 School Nurses</h3>
+<p>Promote student wellness and safety.</p>
+</div>
+
+<div class="card">
+<h3>⚽ Coaches</h3>
+<p>Develop teamwork and athletic excellence.</p>
+</div>
+
+<div class="card">
+<h3>🎓 Counselors</h3>
+<p>Guide students toward academic success.</p>
+</div>
+
+<div class="card">
+<h3>🍽 Cafeteria Workers</h3>
+<p>Supporting daily student services.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- STUDENT PORTAL -->
+
+<section id="students">
+
+<h2 class="section-title">
+Student Portal
+</h2>
+
+<div class="card">
+
+<h3>Student Dashboard</h3>
+
+<br>
+
+<p><strong>Student Name:</strong> Demo Student</p>
+<p><strong>Grade Level:</strong> Grade 10</p>
+<p><strong>Attendance:</strong> 98%</p>
+<p><strong>GPA:</strong> 4.0</p>
+
+<br>
+
+<h3>Current Classes</h3>
+
+<ul>
+<li>English</li>
+<li>Mathematics</li>
+<li>Science</li>
+<li>History</li>
+<li>Physical Education</li>
+</ul>
+
+</div>
+
+</section>
+
+<!-- ADMISSIONS -->
+
+<section id="admissions">
+
+<h2 class="section-title">
+Admissions
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Step 1</h3>
+<p>Join the SJRA Community.</p>
+</div>
+
+<div class="card">
+<h3>Step 2</h3>
+<p>Complete the Student Application.</p>
+</div>
+
+<div class="card">
+<h3>Step 3</h3>
+<p>Receive Enrollment Approval.</p>
+</div>
+
+<div class="card">
+<h3>Step 4</h3>
+<p>Begin your educational journey.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CAREERS -->
+
+<section id="careers">
+
+<h2 class="section-title">
+Careers
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Teacher</h3>
+<p>Educate and mentor students.</p>
+</div>
+
+<div class="card">
+<h3>Senior Teacher</h3>
+<p>Lead instructional excellence.</p>
+</div>
+
+<div class="card">
+<h3>School Nurse</h3>
+<p>Support student health services.</p>
+</div>
+
+<div class="card">
+<h3>Counselor</h3>
+<p>Guide students academically and personally.</p>
+</div>
+
+<div class="card">
+<h3>Coach</h3>
+<p>Develop athletic programs.</p>
+</div>
+
+<div class="card">
+<h3>Moderator</h3>
+<p>Maintain a professional community.</p>
+</div>
+
+<div class="card">
+<h3>Developer</h3>
+<p>Build and improve academy systems.</p>
+</div>
+
+<div class="card">
+<h3>Administrative Manager</h3>
+<p>Support academy operations.</p>
+</div>
+
+</div>
+
+<br><br>
+
+<center>
+<a href="#" class="btn primary">
+Apply Today
+</a>
+</center>
+
+</section>
+html{
+scroll-behavior:smooth;
+}
+
+img{
+transition:.4s;
+}
+
+img:hover{
+transform:scale(1.05);
+}
+
+.card{
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+.card:hover{
+box-shadow:0 25px 60px rgba(251,191,36,.25);
+}
+
+footer{
+background:#020617;
+}
